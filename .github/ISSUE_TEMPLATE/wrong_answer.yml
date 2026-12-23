@@ -1,0 +1,15 @@
+name: Wrong or missing answer
+description: A question that gets the wrong quote
+labels: [quality]
+body:
+  - type: input
+    id: question
+    attributes: { label: Question }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: The sentence you expected }
+    validations: { required: true }
+  - type: textarea
+    id: got
+    attributes: { label: What you got, description: "Output of `isnad ask ... --json`. Remove private text first." }
