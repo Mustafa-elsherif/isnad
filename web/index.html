@@ -1,0 +1,16 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>إسناد · متصفح الأدلة</title><link rel="stylesheet" href="style.css"></head>
+<body><header><strong>إسناد <small>ISNAD</small></strong><a href="https://github.com/Mustafa-elsherif/isnad">GitHub ↗</a></header>
+<main><span class="badge">بحث عربي · مصدر قابل للمراجعة</span><h1>أين وردت الإجابة؟</h1>
+<p>اختَر سؤالًا لعرض نتيجة محفوظة من نموذج إسناد. اكتب سؤالًا جديدًا للبحث بالكلمات على جهازك.</p>
+<section><nav id="examples"></nav>
+<details id="custom"><summary>ابحث في نص من اختيارك</summary><textarea id="source" rows="4" maxlength="12000" aria-label="النص" placeholder="الصق فقرة هنا لاستخدامها بدلًا من المصادر التجريبية"></textarea></details>
+<label for="q">سؤالك</label><input id="q" maxlength="200" autocomplete="off">
+<div class="row"><button class="primary" id="go" disabled>اعرض الدليل</button><small role="status" id="mode"></small></div></section>
+<section id="answer" hidden><h2>الاقتباس</h2><blockquote id="quote"></blockquote>
+<div class="row"><b id="title"></b><small dir="ltr" id="span"></small></div><p id="context"></p></section>
+<small>تطابق الكلمات لا يضمن صحة الإجابة. راجع النص المظلّل في سياقه. المواضع تبدأ من الصفر وتنتهي قبل الحد الأخير.</small></main>
+<footer>Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/isnad/blob/main/docs/evaluation.md">منهجية التقييم</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
