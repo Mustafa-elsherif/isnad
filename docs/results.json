@@ -1,6 +1,6 @@
 {
   "passages": 10821,
-  "index_seconds": 21.7,
+  "index_seconds": 22.0,
   "python": "3.13.18",
   "threshold": 6.1159,
   "dev": {
@@ -28,7 +28,7 @@
             0.763
           ]
         },
-        "ms_per_query": 10.7
+        "ms_per_query": 12.8
       },
       "char": {
         "recall@1": {
@@ -52,7 +52,7 @@
             0.7952
           ]
         },
-        "ms_per_query": 11.3
+        "ms_per_query": 13.2
       },
       "latent": {
         "recall@1": {
@@ -76,7 +76,7 @@
             0.4293
           ]
         },
-        "ms_per_query": 8.9
+        "ms_per_query": 12.5
       },
       "hybrid": {
         "recall@1": {
@@ -100,7 +100,7 @@
             0.7842
           ]
         },
-        "ms_per_query": 10.8
+        "ms_per_query": 13.3
       },
       "rerank": {
         "recall@1": {
@@ -124,7 +124,7 @@
             0.8043
           ]
         },
-        "ms_per_query": 38.0
+        "ms_per_query": 41.1
       }
     },
     "rerank_minus_char_recall@1": {
@@ -167,17 +167,17 @@
       },
       "end_to_end": {
         "sentence_has_answer@1": {
-          "mean": 0.5714,
+          "mean": 0.6349,
           "ci95": [
-            0.5253,
-            0.6147
+            0.5931,
+            0.6768
           ]
         },
         "sentence_has_answer@3": {
-          "mean": 0.7215,
+          "mean": 0.7749,
           "ci95": [
-            0.6782,
-            0.7619
+            0.7345,
+            0.8124
           ]
         },
         "first_sentence_baseline": {
@@ -188,10 +188,10 @@
           ]
         },
         "token_f1": {
-          "mean": 0.1638,
+          "mean": 0.1868,
           "ci95": [
-            0.148,
-            0.1816
+            0.1697,
+            0.2047
           ]
         }
       }
@@ -227,7 +227,7 @@
             0.7908
           ]
         },
-        "ms_per_query": 12.9
+        "ms_per_query": 13.2
       },
       "char": {
         "recall@1": {
@@ -251,7 +251,7 @@
             0.8232
           ]
         },
-        "ms_per_query": 13.0
+        "ms_per_query": 11.1
       },
       "latent": {
         "recall@1": {
@@ -275,7 +275,7 @@
             0.3504
           ]
         },
-        "ms_per_query": 13.3
+        "ms_per_query": 11.7
       },
       "hybrid": {
         "recall@1": {
@@ -299,7 +299,7 @@
             0.8167
           ]
         },
-        "ms_per_query": 13.3
+        "ms_per_query": 14.5
       },
       "rerank": {
         "recall@1": {
@@ -323,7 +323,7 @@
             0.8368
           ]
         },
-        "ms_per_query": 38.1
+        "ms_per_query": 40.7
       }
     },
     "rerank_minus_char_recall@1": {
@@ -366,17 +366,17 @@
       },
       "end_to_end": {
         "sentence_has_answer@1": {
-          "mean": 0.6065,
+          "mean": 0.6862,
           "ci95": [
-            0.5593,
-            0.6504
+            0.6455,
+            0.7236
           ]
         },
         "sentence_has_answer@3": {
-          "mean": 0.7691,
+          "mean": 0.8195,
           "ci95": [
-            0.7301,
-            0.8033
+            0.7821,
+            0.852
           ]
         },
         "first_sentence_baseline": {
@@ -387,10 +387,10 @@
           ]
         },
         "token_f1": {
-          "mean": 0.1572,
+          "mean": 0.1814,
           "ci95": [
-            0.1422,
-            0.1724
+            0.1653,
+            0.1978
           ]
         }
       }

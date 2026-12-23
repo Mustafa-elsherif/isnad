@@ -8,12 +8,36 @@ from pathlib import Path
 import numpy as np
 
 from isnad.benchmark import load_benchmark
+from isnad.corpus import Question
 from isnad.metrics import contains_answer
 from isnad.reader import SentenceReader
 from isnad.reranker import Reranker
 from isnad.retriever import Retriever
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def tune_rank_weight(reader: SentenceReader, retriever: Retriever, dev: list[Question]) -> None:
+    """Choose how much the passage order counts, using the development questions.
+
+    Training sentences all come from the right passage, so this one weight
+    cannot be learned there.
+    """
+    column = reader.features.index("passage_rank")
+    reader.mean[column], reader.scale[column] = 0.0, 1.0
+    results = [(q, retriever.search(q.text, 5)) for q in dev]
+    best = (-1.0, 0.0)
+    for weight in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0):
+        reader.weights[column] = weight
+        right = [
+            bool(found) and contains_answer(found[0].text, q.answers)
+            for q, hits in results
+            for found in [reader.read(q.text, hits, 1)]
+        ]
+        accuracy = float(np.mean(right))
+        print(f"passage weight {weight}: dev {accuracy:.4f}")
+        best = max(best, (accuracy, -weight))
+    reader.weights[column] = -best[1]
 
 
 def main() -> None:
@@ -43,8 +67,11 @@ def main() -> None:
             read_groups.append((rows, holds[0]))
 
     args.out.mkdir(parents=True, exist_ok=True)
-    Reranker().fit(rank_groups).save(args.out / "reranker.json")
-    SentenceReader().fit(read_groups).save(args.out / "reader.json")
+    retriever.reranker = Reranker().fit(rank_groups)
+    retriever.reranker.save(args.out / "reranker.json")
+    reader = SentenceReader().fit(read_groups)
+    tune_rank_weight(reader, retriever, bench.dev)
+    reader.save(args.out / "reader.json")
     print(f"reranker: {len(rank_groups)} questions, reader: {len(read_groups)} questions")
 
 
