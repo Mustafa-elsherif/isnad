@@ -10,13 +10,13 @@ import numpy as np
 from .chunk import sentences
 from .corpus import Passage
 from .linear import LinearRanker
-from .question import answer_type, type_match
+from .question import AnswerType, answer_type, type_match
 from .retriever import Hit
 from .tokenize import char_ngrams, terms, words
 
 SENTENCE_FEATURES = (
-    "coverage", "neighbour_coverage", "ngram_coverage", "type_match",
-    "first_sentence", "position", "log_length", "passage_rank",
+    "coverage", "novel_coverage", "neighbour_coverage", "ngram_coverage",
+    "type_match", "type_missing", "first_sentence", "position", "log_length", "passage_rank",
 )  # fmt: skip
 
 
@@ -45,16 +45,23 @@ class SentenceReader(LinearRanker):
         texts = [passage.text[a:b] for a, b in spans]
         covered = [q_terms & set(terms(t)) for t in texts]
         size = max(len(q_terms), 1)
+        # The title already names the subject, so a sentence should earn credit
+        # for the words that ask something about it.
+        novel = q_terms - set(terms(passage.title))
+        checkable = kind not in {AnswerType.PERSON, AnswerType.OTHER}
         rows = []
         for i, text in enumerate(texts):
             around = covered[i].union(*covered[max(i - 1, 0) : i + 2])
             grams = set(char_ngrams(text))
+            matched = type_match(kind, text)
             rows.append(
                 [
                     len(covered[i]) / size,
+                    len(covered[i] & novel) / max(len(novel), 1),
                     len(around) / size,
                     len(q_grams & grams) / max(len(q_grams), 1),
-                    type_match(kind, text),
+                    matched,
+                    float(checkable and not matched),
                     float(i == 0),
                     i / len(texts),
                     float(np.log1p(len(words(text)))),

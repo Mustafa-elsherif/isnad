@@ -9,7 +9,8 @@ PASSAGE = Passage("m", "نجيب محفوظ", "روائي مصري كبير. و�
 
 def reader():
     model = SentenceReader()
-    model.weights = np.array([2.0, 0, 1, 1, 0, 0, 0, 0.5])
+    chosen = {"coverage": 2.0, "ngram_coverage": 1.0, "type_match": 1.0, "passage_rank": 0.5}
+    model.weights = np.array([chosen.get(name, 0.0) for name in SENTENCE_FEATURES])
     return model
 
 

@@ -27,7 +27,7 @@ def tune_rank_weight(reader: SentenceReader, retriever: Retriever, dev: list[Que
     reader.mean[column], reader.scale[column] = 0.0, 1.0
     results = [(q, retriever.search(q.text, 5)) for q in dev]
     best = (-1.0, 0.0)
-    for weight in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0):
+    for weight in (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 9.0, 13.0):
         reader.weights[column] = weight
         right = [
             bool(found) and contains_answer(found[0].text, q.answers)
