@@ -13,3 +13,4 @@ build/
 .coverage
 data/raw/
 artifacts/
+_site/
