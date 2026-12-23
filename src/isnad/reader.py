@@ -72,8 +72,12 @@ class SentenceReader(LinearRanker):
 
     def read(self, question: str, hits: Sequence[Hit], k: int = 3) -> list[Evidence]:
         found: list[Evidence] = []
+        query_words = words(question)
         for hit in hits:
             spans, features = self.candidates(question, hit.passage, hit.rank)
             for (start, end), score in zip(spans, self.score(features), strict=True):
+                sentence = hit.passage.text[start:end]
+                if sentence.rstrip().endswith(("؟", "?")) and words(sentence) == query_words:
+                    continue
                 found.append(Evidence(hit.passage, start, end, float(score)))
         return sorted(found, key=lambda e: -e.score)[:k]

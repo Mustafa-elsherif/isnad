@@ -54,21 +54,12 @@
     },
     {
       "question": "لماذا يجب إصلاح الصنبور؟",
-      "answer": "لماذا يجب إصلاح الصنبور؟",
+      "answer": "لأن الصنبور الذي يقطر يهدر الماء طوال اليوم بسبب تلف الحلقة المطاطية في الغالب.",
       "status": "confident",
       "generated": false,
       "sources": [
         {
           "number": 1,
-          "passage_id": "7e94899fdb43",
-          "title": "ترشيد المياه",
-          "quote": "لماذا يجب إصلاح الصنبور؟",
-          "start": 95,
-          "end": 119,
-          "suspicious": false
-        },
-        {
-          "number": 2,
           "passage_id": "7e94899fdb43",
           "title": "ترشيد المياه",
           "quote": "لأن الصنبور الذي يقطر يهدر الماء طوال اليوم بسبب تلف الحلقة المطاطية في الغالب.",
@@ -77,12 +68,21 @@
           "suspicious": false
         },
         {
-          "number": 3,
+          "number": 2,
           "passage_id": "7e94899fdb43",
           "title": "ترشيد المياه",
           "quote": "ينصح بإغلاق الصنبور أثناء تنظيف الأسنان.",
           "start": 54,
           "end": 94,
+          "suspicious": false
+        },
+        {
+          "number": 3,
+          "passage_id": "7e94899fdb43",
+          "title": "ترشيد المياه",
+          "quote": "يستهلك الاستحمام القصير ماء أقل من ملء حوض الاستحمام.",
+          "start": 0,
+          "end": 53,
           "suspicious": false
         }
       ]

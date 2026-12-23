@@ -31,3 +31,15 @@ def test_feature_rows_match_the_feature_list():
 
 def test_no_hits_no_evidence():
     assert reader().read("سؤال", []) == []
+
+
+def test_exact_question_is_not_an_answer():
+    p = Passage("faq", "المياه", "لماذا يجب إصلاح الصنبور؟ لأن الماء يتسرب.")
+    results = reader().read("لماذا يجب إصلاح الصنبور", [Hit(p, 1.0, 1)])
+    assert [r.text for r in results] == ["لأن الماء يتسرب."]
+    assert results[0].text == p.text[results[0].start : results[0].end]
+
+
+def test_unanswered_heading_returns_no_quote():
+    p = Passage("q", "سؤال", "متى تسقى النباتات؟")
+    assert reader().read(p.text, [Hit(p, 1.0, 1)]) == []
