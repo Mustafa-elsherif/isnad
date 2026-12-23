@@ -1,5 +1,15 @@
 # Isnad · إسناد
 
+[**Live Arabic demo**](https://mustafa-elsherif.github.io/isnad/) · [Release files](https://github.com/Mustafa-elsherif/isnad/releases) · [Private security reports](https://github.com/Mustafa-elsherif/isnad/security/advisories/new)
+
+جرّب البحث في النصوص العربية وافتح موضع الاقتباس داخل الفقرة. يمكنك لصق نصك للبحث فيه على جهازك.
+
+The browser shows reproducible Python engine runs for preset questions. New queries use a smaller lexical search over the bundled collection or your pasted text. The benchmark below covers the Python pipeline. The API, learned ranking, Docker and MCP tools run separately using the instructions below.
+
+The reported benchmark predates the exact FAQ heading exclusion. Run `PYTHONPATH=src python scripts/demo.py` to regenerate the preset answers.
+
+![Live browser interface](docs/images/live.png)
+
 Arabic question answering that always shows its source.
 
 [![ci](https://github.com/Mustafa-elsherif/isnad/actions/workflows/ci.yml/badge.svg)](https://github.com/Mustafa-elsherif/isnad/actions/workflows/ci.yml)
