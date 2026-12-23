@@ -10,12 +10,9 @@ from pathlib import Path
 COMMIT = "1229d34aa2b7a0b9a2e4858c9268e68f45d7e3c4"
 BASE = f"https://raw.githubusercontent.com/husseinmozannar/SOQAL/{COMMIT}/data"
 FILES = {
-    "arcd-train.json":
-        "6a973fda9f0b066e0547a85a3396e7294fa917e24b6efd7ce430769033a6ce15",
-    "arcd-test.json":
-        "b4ba4fb4227841bbce71e01b3eaecb33e9f17a08cde1ec91e5bc335da2c75135",
-    "Arabic-SQuAD.json":
-        "b60a3bf0f71ec884bc286e6c0a1336bdc7e5f89c6a3d63a723e4c5129c373a9a",
+    "arcd-train.json": "6a973fda9f0b066e0547a85a3396e7294fa917e24b6efd7ce430769033a6ce15",
+    "arcd-test.json": "b4ba4fb4227841bbce71e01b3eaecb33e9f17a08cde1ec91e5bc335da2c75135",
+    "Arabic-SQuAD.json": "b60a3bf0f71ec884bc286e6c0a1336bdc7e5f89c6a3d63a723e4c5129c373a9a",
 }
 TARGET = Path(__file__).resolve().parent.parent / "data" / "raw"
 

@@ -59,7 +59,8 @@ def main() -> None:
         passage = retriever.by_id[question.passage_id]
         spans, rows = SentenceReader.candidates(question.text, passage)
         holds = [
-            i for i, (a, b) in enumerate(spans)
+            i
+            for i, (a, b) in enumerate(spans)
             if contains_answer(passage.text[a:b], question.answers)
         ]
         # More than one match means the label is ambiguous, so skip it.

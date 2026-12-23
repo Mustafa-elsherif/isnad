@@ -29,7 +29,7 @@ def stem(token: str) -> str:
     for prefix in _PREFIXES:
         minimum = 3 if prefix == "و" else 2
         if token.startswith(prefix) and len(token) - len(prefix) >= minimum:
-            token = token[len(prefix):]
+            token = token[len(prefix) :]
             break
     for suffix in _SUFFIXES:
         if token.endswith(suffix) and len(token) - len(suffix) >= 2:
@@ -51,9 +51,7 @@ def terms(text: str, *, stemming: bool = True, stopwords: bool = True) -> list[s
 def spans(text: str) -> list[tuple[str, int, int]]:
     """Normalised words with their [start, end) position in the original text."""
     norm, offsets = normalize_with_offsets(text)
-    return [
-        (m.group(), offsets[m.start()], offsets[m.end() - 1] + 1) for m in _WORD.finditer(norm)
-    ]
+    return [(m.group(), offsets[m.start()], offsets[m.end() - 1] + 1) for m in _WORD.finditer(norm)]
 
 
 def char_ngrams(text: str, low: int = 3, high: int = 5) -> list[str]:

@@ -113,9 +113,7 @@ def is_grounded(answer: str, quotes: Sequence[str]) -> bool:
     return True
 
 
-def rewrite(
-    chat: Callable[[str, str], str], question: str, quotes: Sequence[str]
-) -> str | None:
+def rewrite(chat: Callable[[str, str], str], question: str, quotes: Sequence[str]) -> str | None:
     """A grounded rewrite, or ``None`` when the model fails or cannot be trusted."""
     try:
         answer = chat(SYSTEM, build_prompt(question, quotes)).strip()

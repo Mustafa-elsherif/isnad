@@ -53,8 +53,9 @@ def test_foreign_or_broken_models_are_refused(tmp_path):
     path.write_text(json.dumps({"features": ["other"]}))
     with pytest.raises(ValueError, match="different feature"):
         Reranker.load(path)
-    path.write_text(json.dumps(
-        {"features": list(FEATURES), "weights": [1], "mean": [0], "scale": [1]}))
+    path.write_text(
+        json.dumps({"features": list(FEATURES), "weights": [1], "mean": [0], "scale": [1]})
+    )
     with pytest.raises(ValueError, match="malformed"):
         Reranker.load(path)
 

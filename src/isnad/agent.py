@@ -51,8 +51,9 @@ def split_question(question: str) -> list[str]:
     parts = [p for p in parts if p]
     # Only a part that opened with a joining "و" loses it; "والد" stays intact.
     cleaned = [parts[0]] if parts else []
-    cleaned += [p[1:] if re.match(r"و(متى|أين|اين|كم|من|ما|ماذا|لماذا|كيف)\s", p) else p
-                for p in parts[1:]]
+    cleaned += [
+        p[1:] if re.match(r"و(متى|أين|اين|كم|من|ما|ماذا|لماذا|كيف)\s", p) else p for p in parts[1:]
+    ]
     return cleaned[:MAX_PARTS]
 
 

@@ -35,8 +35,12 @@ def build_server(engine: Engine) -> MCPServer:
         hits = engine.search(question, limit)
         return {
             "passages": [
-                {"id": h.passage.id, "title": h.passage.title, "preview": h.passage.text[:200],
-                 "score": round(h.score, 3)}
+                {
+                    "id": h.passage.id,
+                    "title": h.passage.title,
+                    "preview": h.passage.text[:200],
+                    "score": round(h.score, 3),
+                }
                 for h in hits
             ]
         }

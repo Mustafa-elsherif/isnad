@@ -10,10 +10,17 @@ from isnad.corpus import load_squad, passage_id, read_jsonl, write_jsonl
 def squad_file(tmp_path):
     qa = {"id": 1, "question": "أين تقع؟", "answers": [{"text": "مصر", "answer_start": 0}]}
     blank = {"id": 2, "question": "؟", "answers": []}
-    data = {"data": [{"title": "ت", "paragraphs": [
-        {"context": "تقع في مصر.", "qas": [qa]},
-        {"context": "تقع في مصر.", "qas": [blank]},
-    ]}]}
+    data = {
+        "data": [
+            {
+                "title": "ت",
+                "paragraphs": [
+                    {"context": "تقع في مصر.", "qas": [qa]},
+                    {"context": "تقع في مصر.", "qas": [blank]},
+                ],
+            }
+        ]
+    }
     path = tmp_path / "d.json"
     path.write_text(json.dumps(data), encoding="utf-8")
     return path

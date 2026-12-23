@@ -4,9 +4,21 @@ from isnad.benchmark import load_benchmark
 
 
 def article(title, n):
-    return {"title": title, "paragraphs": [{"context": f"{title} نص {n}", "qas": [
-        {"id": f"{title}{n}", "question": "ما هو؟",
-         "answers": [{"text": "نص", "answer_start": 0}]}]}]}
+    return {
+        "title": title,
+        "paragraphs": [
+            {
+                "context": f"{title} نص {n}",
+                "qas": [
+                    {
+                        "id": f"{title}{n}",
+                        "question": "ما هو؟",
+                        "answers": [{"text": "نص", "answer_start": 0}],
+                    }
+                ],
+            }
+        ],
+    }
 
 
 def test_articles_seen_in_development_never_reach_the_test_set(tmp_path):
