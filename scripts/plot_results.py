@@ -23,7 +23,7 @@ LABELS = {
 def main() -> None:
     retrieval = json.loads((DOCS / "results.json").read_text())["test"]["retrieval"]
     fig, ax = plt.subplots(figsize=(8, 3.4), layout="constrained")
-    for row, (mode, label) in enumerate(LABELS.items()):
+    for row, (mode, _label) in enumerate(LABELS.items()):
         for metric, shade in (("recall@5", "#b9d8cf"), ("recall@1", "#0b6e5b")):
             value = retrieval[mode][metric]
             low, high = value["ci95"]
