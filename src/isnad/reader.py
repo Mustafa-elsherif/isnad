@@ -8,6 +8,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .chunk import sentences
+from .classical import BOOK_SENTENCE_FEATURES, sentence_facts
 from .corpus import Passage
 from .linear import LinearRanker
 from .question import AnswerType, answer_type, type_match
@@ -81,3 +82,14 @@ class SentenceReader(LinearRanker):
                     continue
                 found.append(Evidence(hit.passage, start, end, float(score)))
         return sorted(found, key=lambda e: -e.score)[:k]
+
+
+class BookSentenceReader(SentenceReader):
+    features = SENTENCE_FEATURES + BOOK_SENTENCE_FEATURES
+
+    @staticmethod
+    def candidates(question: str, passage: Passage, rank: int = 1) -> tuple[list, np.ndarray]:
+        spans, rows = SentenceReader.candidates(question, passage, rank)
+        more = [sentence_facts(question, passage.title, passage.text[a:b]) for a, b in spans]
+        facts = np.asarray(more, dtype=float).reshape(-1, len(BOOK_SENTENCE_FEATURES))
+        return spans, np.hstack([rows, facts])

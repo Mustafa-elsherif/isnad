@@ -33,7 +33,7 @@ def _index(args: argparse.Namespace) -> int:
 
 
 def _ask(args: argparse.Namespace) -> int:
-    engine = Engine.from_jsonl(args.collection, ChatClient.from_env())
+    engine = Engine.open(args.collection, ChatClient.from_env())
     try:
         result = Agent(engine).run(args.question)
     except InvalidQuestion as exc:
@@ -45,7 +45,10 @@ def _ask(args: argparse.Namespace) -> int:
     for answer in result.answers:
         print(answer.text or "لا توجد إجابة في هذه المجموعة.")
         for n, e in enumerate(answer.evidence, 1):
-            print(f"  [{n}] {e.passage.title} ({e.start}-{e.end})")
+            volume, _, page = e.passage.page_at(e.start).partition(":")
+            place = f"ج {volume}، ص {page}" if page else f"{e.start}-{e.end}"
+            book = f"{e.passage.book}، " if e.passage.book else ""
+            print(f"  [{n}] {book}{e.passage.title} ({place})")
     return 0
 
 
@@ -55,7 +58,7 @@ def _serve(args: argparse.Namespace) -> int:
     from .api import create_app, key_for
 
     key = key_for(args.host)
-    app = create_app(Engine.from_jsonl(args.collection, ChatClient.from_env()), key)
+    app = create_app(Engine.open(args.collection, ChatClient.from_env()), key)
     uvicorn.run(app, host=args.host, port=args.port, server_header=False)
     return 0
 
@@ -63,7 +66,7 @@ def _serve(args: argparse.Namespace) -> int:
 def _mcp(args: argparse.Namespace) -> int:
     from .mcp_server import build_server
 
-    build_server(Engine.from_jsonl(args.collection)).run("stdio")
+    build_server(Engine.open(args.collection)).run("stdio")
     return 0
 
 
@@ -77,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     index.set_defaults(run=_index)
 
     ask = commands.add_parser("ask", help="answer one question")
-    ask.add_argument("collection")
+    ask.add_argument("collection", help="a .jsonl file, a book, or a folder of books")
     ask.add_argument("question")
     ask.add_argument("--json", action="store_true")
     ask.set_defaults(run=_ask)
