@@ -30,6 +30,12 @@ def contains_answer(prediction: str, references: Sequence[str]) -> bool:
     return any(f" {' '.join(words(r))} " in haystack for r in references if words(r))
 
 
+def holds_answer(prediction: str, references: Sequence[str]) -> bool:
+    """Like ``contains_answer``, for text where "and", "by" and "his" are written onto the word."""
+    haystack = " ".join(words(prediction))
+    return any(" ".join(words(r)) in haystack for r in references if words(r))
+
+
 def bootstrap_interval(
     values: Sequence[float], clusters: Sequence[str], rounds: int = 2000, seed: int = 7
 ) -> tuple[float, float]:
