@@ -14,7 +14,7 @@ keywords = ["arabic", "nlp", "rag", "retrieval", "question-answering", "mcp"]
 dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
-api = ["starlette>=0.40", "uvicorn>=0.30"]
+api = ["starlette>=0.40", "uvicorn>=0.58.0"]
 mcp = ["mcp>=2.3,<3"]
 # Asking needs only NumPy and SciPy. Training and measuring need scikit-learn too.
 train = ["scikit-learn>=1.4"]
