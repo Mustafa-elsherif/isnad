@@ -1,16 +1,85 @@
-<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>إسناد · متصفح الأدلة</title><link rel="stylesheet" href="style.css"></head>
-<body><header><strong>إسناد <small>ISNAD</small></strong><a href="https://github.com/Mustafa-elsherif/isnad">GitHub ↗</a></header>
-<main><span class="badge">بحث عربي · مصدر قابل للمراجعة</span><h1>أين وردت الإجابة؟</h1>
-<p>اختَر سؤالًا لعرض نتيجة محفوظة من نموذج إسناد. اكتب سؤالًا جديدًا للبحث بالكلمات على جهازك.</p>
-<section><nav id="examples"></nav>
-<details id="custom"><summary>ابحث في نص من اختيارك</summary><textarea id="source" rows="4" maxlength="12000" aria-label="النص" placeholder="الصق فقرة هنا لاستخدامها بدلًا من المصادر التجريبية"></textarea></details>
-<label for="q">سؤالك</label><input id="q" maxlength="200" autocomplete="off">
-<div class="row"><button class="primary" id="go" disabled>اعرض الدليل</button><small role="status" id="mode"></small></div></section>
-<section id="answer" hidden><h2>الاقتباس</h2><blockquote id="quote"></blockquote>
-<div class="row"><b id="title"></b><small dir="ltr" id="span"></small></div><p id="context"></p></section>
-<small>تطابق الكلمات لا يضمن صحة الإجابة. راجع النص المظلّل في سياقه. المواضع تبدأ من الصفر وتنتهي قبل الحد الأخير.</small></main>
-<footer>Mustafa ElSherif · <a href="https://github.com/Mustafa-elsherif/isnad/blob/main/docs/evaluation.md">منهجية التقييم</a></footer>
-<script type="module" src="app.mjs"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>إسناد: اسأل كتب مصر</title>
+<meta name="description" content="Ask three medieval books about Egypt in Arabic. The answer is a quote, with its volume and page.">
+<meta name="theme-color" content="#1b120c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="icon.svg#seal"></use></svg>إسناد</a>
+  <nav><a href="#shelf">الكتب</a><a href="#way">الطريقة</a><a href="https://github.com/Mustafa-elsherif/isnad" lang="en" dir="ltr">GitHub</a></nav>
+</header>
+
+<section class="ask">
+  <h1>اسأل كتب مصر</h1>
+  <p>ثلاثة علماء مشوا في هذه الشوارع قبل خمسمئة سنة وأكثر، وكتبوا ما رأوا. اسأل، ويأتيك كلامهم نفسه بجزئه وصفحته.</p>
+  <form id="form">
+    <label for="question">سؤالك</label>
+    <div class="line">
+      <input id="question" name="q" type="search" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="من بنى الجامع الأزهر؟">
+      <button type="submit" id="go" disabled>اسأل</button>
+    </div>
+  </form>
+  <p id="state" role="status">تُفتح الكتب…</p>
+</section>
+
+<main>
+  <article class="folio" id="folio" aria-live="polite" aria-busy="true">
+    <aside class="chain" aria-label="السند"><h2>السند</h2><ol id="chain"></ol></aside>
+    <section class="matn">
+      <h2 id="chapter"></h2>
+      <div id="tabs" class="tabs" hidden></div>
+      <p id="verdict"></p>
+      <blockquote id="quote"></blockquote>
+      <div id="page" class="page"></div>
+      <div class="turn">
+        <button type="button" id="before" hidden>الصفحة السابقة</button>
+        <button type="button" id="whole">اقرأ الصفحة كاملة</button>
+        <button type="button" id="after" hidden>الصفحة التالية</button>
+        <button type="button" id="copy">انسخ مع المصدر</button>
+      </div>
+    </section>
+    <aside class="notes" aria-label="ما قالته مواضع أخرى"><h2>وفي الحاشية</h2><div id="notes"></div></aside>
+  </article>
+
+  <section class="index" aria-labelledby="index-title">
+    <h2 id="index-title">فهرس ببعض ما يُسأل عنه</h2>
+    <ol id="index"></ol>
+  </section>
+
+  <section class="shelf" id="shelf" aria-labelledby="shelf-title">
+    <h2 id="shelf-title">على الرف</h2>
+    <p>اختر الكتب التي تسألها. النصوص كاملة، من مدونة <a href="https://openiti.org" lang="en">OpenITI</a>.</p>
+    <div id="books" class="books"></div>
+    <details id="mine">
+      <summary>أو ضع كتابك أنت على الرف</summary>
+      <label for="text">الصق نصًا عربيًا. يُقرأ على جهازك ولا يُرسل إلى أي مكان.</label>
+      <textarea id="text" rows="6" maxlength="400000"></textarea>
+      <button type="button" id="use">اقرأه</button>
+    </details>
+  </section>
+
+  <section class="way" id="way" aria-labelledby="way-title">
+    <h2 id="way-title">كيف وصل إلى الجواب</h2>
+    <ol id="steps" class="steps"></ol>
+    <div class="scroll"><table id="ranks"></table></div>
+    <p>لا يكتب إسناد شيئًا من عنده. كل ما يظهر هنا منقول حرفًا بحرف من صفحته، وما لا يثق فيه يقول إنه لا يثق فيه. قد يخطئ في اختيار الموضع، ولهذا يضع أمامك الصفحة.</p>
+  </section>
+</main>
+
+<footer>
+  <p>الصورة: باب الفتوح ومئذنة جامع الحاكم بالقاهرة، تصوير <a href="https://commons.wikimedia.org/wiki/File:Bab_al-Futuh_2019-11-02a.jpg" lang="en">Djehouty</a>، بترخيص CC BY-SA 4.0. الخط: أميري، وهو إحياء لحروف مطبعة بولاق التي طبعت خطط المقريزي سنة ١٨٥٣.</p>
+  <p>النصوص من مدونة OpenITI بترخيص CC BY-NC-SA 4.0، <a href="https://github.com/Mustafa-elsherif/isnad/blob/main/web/books/README.md">التفاصيل هنا</a>.</p>
+  <p lang="en" dir="ltr">Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a>. <a href="https://github.com/Mustafa-elsherif/isnad/blob/main/docs/evaluation.md">How well it does, measured</a>.</p>
+</footer>
+<template id="note"><button type="button" class="note"><q></q><cite></cite></button></template>
+</body>
+</html>
