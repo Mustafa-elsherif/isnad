@@ -13,6 +13,9 @@ Report a problem privately through **Security → Report a vulnerability** on th
 | Key guessing and overload | Constant-time comparison, rate limit applied before the key check, body limit, bounded agent steps | `test_api.py`, `test_agent.py` |
 | Accidental public server | Listening beyond this machine is refused without a key of 24 characters or more | `test_api.py` |
 | A link in a folder exposes other files | The indexer skips links that leave the folder | `test_cli.py` |
+| Script injection in the public page | Book text and pasted text are only ever set with `textContent`. The page's policy allows no script, style, font or connection from anywhere else | `tests/browser_smoke.py` pastes HTML and checks that none of it becomes an element |
+| The public page sends what is asked | Nothing is sent: the books are searched in a worker inside the browser | `tests/browser_smoke.py` fails on any request that leaves the page's own address |
+| A changed book on the way in | `scripts/build_web.py` fetches each text at a pinned commit and refuses it unless its SHA-256 is the one recorded | — |
 
 ## Known limits
 
