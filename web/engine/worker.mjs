@@ -43,13 +43,13 @@ const jobs = {
   page({ id, book, n, to }) {
     tell("page", { id, sheet: sheet(bookOf(book), n, to) });
   },
-  own({ title, text }) {
+  own({ id, title, text }) {
     if (!text.trim()) own = null;
     else {
       const book = fromText(title, text);
       own = { book, engine: new Engine(passagesOf(book), models) };
     }
-    tell("own", { passages: own?.engine.passages.length ?? 0 });
+    tell("own", { id, passages: own?.engine.passages.length ?? 0 });
   },
 };
 

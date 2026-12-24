@@ -103,11 +103,13 @@ def walk(page, base):
     page.click("#mine summary")
     page.fill("#text", "افتتحت المكتبة في يناير. <b>abc</b> وأغلقت في مارس.")
     page.click("#use")
+    expect(page.locator("#state")).to_contain_text("نصك وحده")
     ask(page, "متى افتتحت المكتبة؟")
     assert page.inner_text("#quote") == "افتتحت المكتبة في يناير."
     assert page.locator("#page b").count() == 0
     page.fill("#text", "")
     page.click("#use")
+    expect(page.locator("#state")).to_contain_text("عادت الكتب")
     ask(page, "xylophone qwerty")
     expect(page.locator("#verdict")).to_contain_text("ليس في الكتب")
     ask(page, "من بنى باب زويلة وأين يقع؟")

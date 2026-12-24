@@ -39,7 +39,6 @@ worker.onmessage = ({ data }) => {
   const names = { opening: () => `يُفتح ${shelf.find((b) => b.id === data.id).title}…`, reading: () => `تُقرأ الصفحات… ${digits(Math.round(data.done * 100))}٪` };
   if (names[data.kind]) $("state").textContent = names[data.kind]();
   else if (data.kind === "ready") ready(data);
-  else if (data.kind === "own") tookOwn(data);
   else {
     const wait = waiting.get(data.id);
     waiting.delete(data.id);
@@ -226,7 +225,12 @@ $("copy").onclick = async () => {
   $("copy").textContent = "نُسخ";
   setTimeout(() => ($("copy").textContent = "انسخ مع المصدر"), 1600);
 };
-$("use").onclick = () => worker.postMessage({ job: "own", title: "نصك", text: $("text").value });
+$("use").onclick = async () => {
+  // Nothing is asked until the text has been read, or the books would answer instead.
+  $("go").disabled = true;
+  tookOwn(await send("own", { title: "نصك", text: $("text").value }));
+  $("go").disabled = false;
+};
 
 $("index").append(
   ...INDEX.map((question) => {
