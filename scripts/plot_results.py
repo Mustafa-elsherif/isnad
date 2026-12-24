@@ -12,7 +12,6 @@ import matplotlib.pyplot as plt
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 LABELS = {
-    "latent": "Latent vectors",
     "stem": "BM25, stems",
     "hybrid": "BM25 fusion",
     "char": "BM25, character n-grams",

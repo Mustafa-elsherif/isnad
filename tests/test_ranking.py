@@ -1,7 +1,6 @@
 import numpy as np
 import pytest
 
-from isnad.dense import LatentIndex
 from isnad.fusion import reciprocal_rank_fusion, top_k
 
 
@@ -22,14 +21,3 @@ def test_agreement_beats_a_single_first_place():
 def test_fusion_needs_matching_weights():
     with pytest.raises(ValueError, match="weight"):
         reciprocal_rank_fusion([np.array([0])], 1, weights=[1.0, 2.0])
-
-
-def test_latent_index_prefers_the_related_passage():
-    docs = ["سيارة محرك وقود", "محرك سيارة سريع", "طبيب مستشفى دواء", "دواء طبيب مريض"]
-    scores = LatentIndex(dimensions=2).fit(docs).scores("مريض مستشفى")
-    assert int(np.argmax(scores)) in {2, 3}
-
-
-def test_latent_index_needs_enough_text():
-    with pytest.raises(ValueError, match="small"):
-        LatentIndex().fit(["كلمة"])

@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import numpy as np
 
+from .classical import BOOK_FEATURES
 from .linear import LinearRanker
 from .tokenize import stem, terms, words
 
 FEATURES = (
-    "stem_score", "char_score", "latent_score", "stem_rank", "char_rank",
+    "stem_score", "char_score", "stem_rank", "char_rank",
     "coverage", "exact_coverage", "title_coverage", "bigram_coverage",
     "number_missing", "proximity", "log_length",
 )  # fmt: skip
@@ -56,3 +57,9 @@ def pair_features(query: str, title: str, text: str) -> list[float]:
 
 class Reranker(LinearRanker):
     features = FEATURES
+
+
+class BookReranker(LinearRanker):
+    """For chapters of old books, which are named once and then called "this"."""
+
+    features = FEATURES + BOOK_FEATURES
