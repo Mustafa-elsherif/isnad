@@ -1,0 +1,35 @@
+[
+ {
+  "id": "ifada",
+  "title": "الإفادة والاعتبار",
+  "author": "عبد اللطيف البغدادي",
+  "died": 629,
+  "words": 18497,
+  "pages": 53,
+  "passages": 222,
+  "bytes": 56638,
+  "source": "https://github.com/OpenITI/0650AH/blob/5bb0f1f2827da43da64a2b8d6b05180bf722fca0/data/0629CabdLatifBaghdadi/0629CabdLatifBaghdadi.IfadaWaIctibar/0629CabdLatifBaghdadi.IfadaWaIctibar.Shamela0037031-ara1"
+ },
+ {
+  "id": "khitat",
+  "title": "المواعظ والاعتبار بذكر الخطط والآثار",
+  "author": "المقريزي",
+  "died": 845,
+  "words": 676159,
+  "pages": 1783,
+  "passages": 7930,
+  "bytes": 1840410,
+  "source": "https://github.com/OpenITI/0850AH/blob/c0fc55c9525a8eaf48adac0257c9c465181fa509/data/0845Maqrizi/0845Maqrizi.Mawaciz/0845Maqrizi.Mawaciz.MAB02082022-ara1.completed"
+ },
+ {
+  "id": "husn",
+  "title": "حسن المحاضرة في تاريخ مصر والقاهرة",
+  "author": "السيوطي",
+  "died": 911,
+  "words": 209555,
+  "pages": 1054,
+  "passages": 3139,
+  "bytes": 586295,
+  "source": "https://github.com/OpenITI/0925AH/blob/d09b86e88061df914c2ed4e0e5d733d339ce5381/data/0911Suyuti/0911Suyuti.HusnMuhadara/0911Suyuti.HusnMuhadara.Shamela0003283-ara1.completed"
+ }
+]
