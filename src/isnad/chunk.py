@@ -6,7 +6,8 @@ import re
 
 from .corpus import Passage, passage_id
 
-_END = re.compile(r"(?<=[.!?؟؛\n])\s+")
+# A new line ends a sentence whatever stands before it.
+_END = re.compile(r"(?<=[.!?؟؛])\s+|\s*\n\s*")
 
 
 def sentences(text: str) -> list[tuple[int, int]]:
