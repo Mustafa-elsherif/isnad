@@ -1,0 +1,88 @@
+{
+  "passages": 11291,
+  "dev": {
+    "questions": 50,
+    "ranker trained on modern text": {
+      "first quote": {
+        "mean": 0.46,
+        "ci95": [
+          0.32,
+          0.6
+        ]
+      },
+      "one of three quotes": {
+        "mean": 0.68,
+        "ci95": [
+          0.54,
+          0.8
+        ]
+      },
+      "sure of itself": 32,
+      "right when sure": 0.469
+    },
+    "ranker that also learned from the books": {
+      "first quote": {
+        "mean": 0.58,
+        "ci95": [
+          0.44,
+          0.72
+        ]
+      },
+      "one of three quotes": {
+        "mean": 0.78,
+        "ci95": [
+          0.66,
+          0.88
+        ]
+      },
+      "sure of itself": 24,
+      "right when sure": 0.75
+    }
+  },
+  "test": {
+    "questions": 50,
+    "ranker trained on modern text": {
+      "first quote": {
+        "mean": 0.36,
+        "ci95": [
+          0.24,
+          0.5
+        ]
+      },
+      "one of three quotes": {
+        "mean": 0.62,
+        "ci95": [
+          0.48,
+          0.76
+        ]
+      },
+      "sure of itself": 32,
+      "right when sure": 0.406
+    },
+    "ranker that also learned from the books": {
+      "first quote": {
+        "mean": 0.52,
+        "ci95": [
+          0.38,
+          0.66
+        ]
+      },
+      "one of three quotes": {
+        "mean": 0.68,
+        "ci95": [
+          0.56,
+          0.8
+        ]
+      },
+      "sure of itself": 18,
+      "right when sure": 0.667
+    },
+    "gain in first quotes": {
+      "mean": 0.16,
+      "ci95": [
+        0.02,
+        0.3
+      ]
+    }
+  }
+}
