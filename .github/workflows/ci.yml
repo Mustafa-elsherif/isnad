@@ -39,3 +39,5 @@ jobs:
       - run: docker build -t isnad .
       - name: Answer a question inside the image
         run: docker run --rm --network none isnad ask /data/collection.jsonl "متى تسقى النباتات؟" | grep "الصباح"
+      - name: And one about the books, with the volume and page
+        run: docker run --rm --network none isnad ask /data/books "أين دفنت السيدة نفيسة؟" | grep "ج 4، ص"

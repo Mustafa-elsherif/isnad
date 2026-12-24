@@ -7,6 +7,8 @@ RUN pip install --no-cache-dir --prefix=/install ".[api]"
 FROM python:3.13-slim
 COPY --from=build /install /usr/local
 COPY examples/collection.jsonl /data/collection.jsonl
+# Three books about Egypt, so that `isnad ask /data/books "..."` works out of the box.
+COPY web/books/*.json.gz /data/books/
 RUN useradd --system --uid 10001 --no-create-home isnad
 USER 10001
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
