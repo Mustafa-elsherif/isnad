@@ -27,6 +27,8 @@ AI assistants.
 **On the old books.** A hundred questions about the history of Egypt, written before any answer was seen. Fifty chose
 the settings; these are the other fifty:
 
+![Does the first quotation hold the answer?. Fifty unseen questions about Egypt.](docs/diagrams/results.webp)
+
 | | Ranker trained on modern text | Ranker that also learned from the books |
 |---|---|---|
 | The first quote holds the answer | 36% | **52%** [38–66] |
@@ -70,6 +72,8 @@ isnad serve my.jsonl            # a page and an API on http://127.0.0.1:8000
 Or paste a text into the page, under the shelf. It is read on your device.
 
 ## How it works
+
+![How it works. Question: Vowel marks and spelling are made even, for searching only. 30 passages: BM25 over stems and letter groups, and the chapters whose titles fit. Ranker: Learned from the books’ own chapters. Quotation: Copied letter for letter from the source (Unsure: it says so). Citation: Book, volume and page.](docs/diagrams/how-it-works.webp)
 
 1. **Arabic text.** Spelling, vowel marks and digits are simplified for search, and every character keeps its place in
    the original, so a quote is always an exact piece of its source.
